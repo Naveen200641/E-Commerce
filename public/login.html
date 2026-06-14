@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication | AetherShop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Premium Sticky Header -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        Aether<span>Shop</span>
+      </a>
+      <nav>
+        <a href="index.html" class="nav-link">Catalog</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Login/Register Center Panel -->
+  <main style="display: flex; align-items: center; justify-content: center; min-height: 80vh;">
+    
+    <div class="auth-wrapper">
+      
+      <!-- Section Toggle Headers -->
+      <div class="auth-header">
+        <h2 class="auth-title" id="form-title">Welcome Back</h2>
+        <p class="auth-subtitle" id="form-subtitle">
+          Don't have an account? 
+          <span class="auth-toggle-link" id="toggle-auth-link">Sign Up</span>
+        </p>
+      </div>
+
+      <!-- Authentication Form -->
+      <form id="auth-form">
+        <!-- Register fields (shown dynamically) -->
+        <div class="form-group" id="name-group" style="display: none;">
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" class="form-control" placeholder="e.g. Jane Doe">
+        </div>
+
+        <div class="form-group">
+          <label for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" class="form-control" placeholder="e.g. jane@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <!-- Role Select (Demo testing purposes) -->
+        <div class="form-group" id="role-group" style="display: none;">
+          <label for="auth-role">Demo Account Privilege Role</label>
+          <select id="auth-role" class="select-filter">
+            <option value="user">Regular Customer (User)</option>
+            <option value="admin">Store Administrator (Admin)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 1.5rem;">
+          <span id="submit-btn-text">Sign In</span>
+        </button>
+      </form>
+
+      <!-- Testing Demo Accounts credentials reminder -->
+      <div class="demo-credentials" id="demo-credentials-box">
+        <p style="margin-bottom: 0.5rem; font-weight: 700; color: var(--text-primary);">Demo Accounts:</p>
+        <p style="margin-bottom: 0.25rem;">🧑‍💼 <strong>Admin:</strong> admin@shop.com / <code>adminpassword</code></p>
+        <p>👤 <strong>User:</strong> user@shop.com / <code>userpassword</code></p>
+      </div>
+
+    </div>
+
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <footer>
+    <p>&copy; 2026 AetherShop Inc. Designed with premium HSL themes.</p>
+  </footer>
+
+  <script src="login.js"></script>
+</body>
+</html>

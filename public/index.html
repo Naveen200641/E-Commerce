@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AetherShop | Premium Tech & Lifestyle Gear</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Premium Sticky Header -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        Aether<span>Shop</span>
+      </a>
+      
+      <nav>
+        <a href="index.html" class="nav-link active">Catalog</a>
+        <a href="orders.html" class="nav-link" id="nav-orders" style="display: none;">My Orders</a>
+        <a href="admin.html" class="nav-link" id="nav-admin" style="display: none;">Admin Panel</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="auth-section">
+          <!-- Populated by JS -->
+          <button class="btn-header-auth" onclick="location.href='login.html'">Sign In</button>
+        </div>
+
+        <button class="cart-icon-btn" id="cart-toggle-btn" aria-label="Open Shopping Cart">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main>
+    
+    <!-- Hero Banner Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <span class="hero-badge">Summer Collection 2026</span>
+        <h1>Gear Up with the Future</h1>
+        <p>Explore an elite catalog of smart audio, wearables, and high-performance lifestyle accessories crafted to redefine your everyday flow.</p>
+        <button class="btn-primary" onclick="document.getElementById('shop-section').scrollIntoView({behavior: 'smooth'})">
+          Shop Now
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Category Strip Link Menu -->
+    <div class="category-strip" id="category-chips">
+      <div class="category-chip active" data-category="all">All Products</div>
+      <div class="category-chip" data-category="Electronics">Electronics</div>
+      <div class="category-chip" data-category="Wearables">Wearables</div>
+      <div class="category-chip" data-category="Accessories">Accessories</div>
+      <div class="category-chip" data-category="Home Decor">Home Decor</div>
+      <div class="category-chip" data-category="Travel">Travel</div>
+      <div class="category-chip" data-category="Kitchen">Kitchen</div>
+    </div>
+
+    <!-- Shop Grid Layout -->
+    <section class="shop-layout" id="shop-section">
+      
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar">
+        
+        <div class="filter-section">
+          <h2 class="filter-title">Search</h2>
+          <div class="search-wrapper">
+            <input type="text" id="search-bar" class="search-input" placeholder="Search product name...">
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h2 class="filter-title">Category</h2>
+          <select id="category-filter" class="select-filter">
+            <option value="">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Wearables">Wearables</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Home Decor">Home Decor</option>
+            <option value="Travel">Travel</option>
+            <option value="Kitchen">Kitchen</option>
+          </select>
+        </div>
+
+        <div class="filter-section">
+          <h2 class="filter-title">Sort By</h2>
+          <select id="sort-filter" class="select-filter">
+            <option value="">Default sorting</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Average Rating</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-container">
+        <!-- Dynamically injected product cards -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h2 class="cart-title">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Your Cart
+        </h2>
+        <span class="btn-close-drawer" id="cart-close-btn">&times;</span>
+      </div>
+
+      <div class="cart-items-list" id="cart-items-container">
+        <!-- Dynamic cart items -->
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-summary-row">
+          <span>Total:</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button class="btn-checkout" id="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Dialog Modal -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2 class="modal-title">Checkout Confirmation</h2>
+        <span class="btn-close-drawer" id="close-checkout-modal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="shipping-name">Full Name</label>
+            <input type="text" id="shipping-name" class="form-control" placeholder="e.g. Jane Doe" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="shipping-address">Shipping Address</label>
+            <input type="text" id="shipping-address" class="form-control" placeholder="e.g. 123 Neon Avenue" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="shipping-city">City</label>
+              <input type="text" id="shipping-city" class="form-control" placeholder="e.g. MetroCity" required>
+            </div>
+            <div class="form-group">
+              <label for="shipping-zip">ZIP Code</label>
+              <input type="text" id="shipping-zip" class="form-control" placeholder="e.g. 10001" required>
+            </div>
+          </div>
+
+          <!-- Mock Payment details -->
+          <div class="form-group" style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+            <label for="card-number" style="color: var(--accent-cyan)">Mock Payment Details</label>
+            <input type="text" id="card-number" class="form-control" placeholder="4111 2222 3333 4444" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="card-expiry">Expiry Date</label>
+              <input type="text" id="card-expiry" class="form-control" placeholder="MM/YY" required>
+            </div>
+            <div class="form-group">
+              <label for="card-cvv">CVV</label>
+              <input type="password" id="card-cvv" class="form-control" placeholder="***" maxLength="3" required>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" id="cancel-checkout">Cancel</button>
+            <button type="submit" class="btn-primary">Place Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Global Footer -->
+  <footer>
+    <p>&copy; 2026 AetherShop Inc. Designed with premium HSL themes.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

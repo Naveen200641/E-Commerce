@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders | AetherShop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Premium Sticky Header -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        Aether<span>Shop</span>
+      </a>
+      <nav>
+        <a href="index.html" class="nav-link">Catalog</a>
+        <a href="orders.html" class="nav-link active" id="nav-orders">My Orders</a>
+        <a href="admin.html" class="nav-link" id="nav-admin" style="display: none;">Admin Panel</a>
+      </nav>
+      <div class="header-actions">
+        <div id="auth-section">
+          <!-- Dynamically populated user details / logout -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Orders listing main area -->
+  <main>
+    <div style="margin-bottom: 2.5rem;">
+      <h1 style="font-size: 2.25rem; font-weight: 800;">My Order History</h1>
+      <p style="color:var(--text-muted); font-size:0.95rem; margin-top:0.25rem;" id="welcome-message">Track your purchases and view live order updates.</p>
+    </div>
+
+    <!-- Orders list container -->
+    <section id="orders-list-container">
+      <!-- Order items & visual steppers injected dynamically -->
+      <div style="text-align: center; padding: 4rem 0; color: var(--text-muted);" id="loading-message">
+        Loading orders...
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <footer>
+    <p>&copy; 2026 AetherShop Inc. Designed with premium HSL themes.</p>
+  </footer>
+
+  <script src="orders.js"></script>
+</body>
+</html>
